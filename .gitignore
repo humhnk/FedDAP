@@ -1,0 +1,27 @@
+## Data and large artifacts
+data/
+results/
+results_sphere/
+*_results/
+aggregated_results/
+RESULTS_*/
+
+## Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+
+## Logs
+*.log
+
+## Archives
+*.tar
+*.tar.gz
+*.zip
+
+## OS / editor
+.DS_Store
+.vscode/
+.idea/
