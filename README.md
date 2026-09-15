@@ -22,21 +22,23 @@ paper (see the `latex/` sources for the full writeup).
 ## Repository contents
 
 ```
-train.py                      Main training entry point (FedAvg-style federated
-                               loop with pluggable strategies/baselines)
-strategy/feddap.py             Core FedDAP method: prototype statistics,
-                               mismatch/dispersion computation, alpha_k
-models/cnn.py                  CNN backbone used across all methods
-baselines/                     Baseline personalization methods for comparison
-                               (FedAvg, Ditto, APFL, FedProto, Per-FedAvg)
-compute_sphere_lambda.py       Probe script for Ablation 4's scatter_lambda
-feddap_main.sh                 Main experiment sweep across Dirichlet-alpha
-feddap_ablation_fixed_alpha.sh Ablation 1: fixed (non-adaptive) alpha grid
-feddap_ablation_permute.sh     Ablation 2: alpha<->client random reassignment
-feddap_ablation_static_proto.sh Ablation 3: frozen global prototypes
-feddap_ablation_no_r2_correction.sh Ablation 4: drop the 1/R^2 correction
-plot_fig_sphere_*.py           Plotting scripts for the ablation/mechanism figures
-requirements_gpu.txt           Python dependencies for GPU training
+train.py                       Main training entry point (FedAvg-style federated
+                                loop with pluggable strategies/baselines)
+strategy/feddap.py              Core FedDAP method: prototype statistics,
+                                mismatch/dispersion computation, alpha_k
+models/cnn.py                   CNN backbone used across all methods
+baselines/                      Baseline personalization methods for comparison
+                                (FedAvg, Ditto, APFL, FedProto, Per-FedAvg)
+compute_sphere_lambda.py        Probe script for Ablation 4's scatter_lambda
+scripts/                        Experiment launch scripts (see below)
+  feddap_main.sh                  Main experiment sweep across Dirichlet-alpha
+  feddap_ablation_fixed_alpha.sh  Ablation 1: fixed (non-adaptive) alpha grid
+  feddap_ablation_permute.sh      Ablation 2: alpha<->client random reassignment
+  feddap_ablation_static_proto.sh Ablation 3: frozen global prototypes
+  feddap_ablation_no_r2_correction.sh Ablation 4: drop the 1/R^2 correction
+plotting/                       Figure-generation scripts (see below)
+  plot_fig_sphere_*.py            Plotting scripts for the ablation/mechanism figures
+requirements_gpu.txt            Python dependencies for GPU training
 ```
 
 ## Installation
@@ -66,10 +68,14 @@ The scripts expect a `./data` directory (CIFAR-10 by default, via
 Data splits are partitioned across clients using a Dirichlet distribution
 controlled by the `--alpha` (heterogeneity) flag.
 
+All commands below should be run from the repository root, since the
+scripts under `scripts/` invoke `python train.py` (and `compute_sphere_lambda.py`)
+using paths relative to the current working directory.
+
 ## Running the main method
 
 ```bash
-bash feddap_main.sh
+bash scripts/feddap_main.sh
 ```
 
 This sweeps FedDAP across Dirichlet heterogeneity levels
@@ -78,7 +84,7 @@ sensible defaults baked into the script):
 
 ```bash
 DATASET=cifar10 NUM_CLIENTS=10 ROUNDS=200 DEVICE=cuda \
-DIRICHLET_ALPHAS="0.1 0.5" bash feddap_main.sh
+DIRICHLET_ALPHAS="0.1 0.5" bash scripts/feddap_main.sh
 ```
 
 Internally, `train.py` is invoked with `--bv_mode sphere_scatter`, which
@@ -93,10 +99,10 @@ repository.)
 ## Running the ablations
 
 ```bash
-bash feddap_ablation_fixed_alpha.sh        # Ablation 1: fixed alpha grid
-bash feddap_ablation_permute.sh            # Ablation 2: alpha<->client permutation
-bash feddap_ablation_static_proto.sh       # Ablation 3: frozen global prototypes
-bash feddap_ablation_no_r2_correction.sh   # Ablation 4: drop 1/R^2 correction
+bash scripts/feddap_ablation_fixed_alpha.sh        # Ablation 1: fixed alpha grid
+bash scripts/feddap_ablation_permute.sh            # Ablation 2: alpha<->client permutation
+bash scripts/feddap_ablation_static_proto.sh       # Ablation 3: frozen global prototypes
+bash scripts/feddap_ablation_no_r2_correction.sh   # Ablation 4: drop 1/R^2 correction
 ```
 
 Each script documents its own experimental design and expected outcome in
@@ -105,10 +111,17 @@ with per-run logs under `./results_sphere/logs/`.
 
 ## Generating figures
 
-The `plot_fig_sphere_*.py` scripts consume the aggregated CSV/Excel outputs
-produced by post-processing the `results_sphere/` run logs (aggregation
-utilities are not included in this repository) and render the ablation and
-mechanism figures used in the paper.
+The `plotting/plot_fig_sphere_*.py` scripts consume the aggregated
+CSV/Excel outputs produced by post-processing the `results_sphere/` run
+logs (aggregation utilities are not included in this repository) and
+render the ablation and mechanism figures used in the paper. Run them
+from the repository root, e.g.:
+
+```bash
+python plotting/plot_fig_sphere_mechanism_legacy.py \
+    --xlsx ./aggregated_results/all_per_client_log_merged.xlsx \
+    --out_dir ./figures
+```
 
 ## Baselines
 
