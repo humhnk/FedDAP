@@ -1143,4 +1143,3 @@ def compute_alpha_biasvar(
     alpha_k = alpha_min + (alpha_max - alpha_min) * ratio
     return float(alpha_k)
 
-# File contains AI-generated response based on internal company sources

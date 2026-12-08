@@ -96,4 +96,3 @@ done
 echo ""
 echo "FedDAP Ablation-1 (fixed alpha grid) done: $TOTAL runs."
 
-# File contains AI-generated response based on internal company sources

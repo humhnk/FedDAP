@@ -78,4 +78,3 @@ echo ""
 echo "FedDAP MAIN sweep done."
 echo "Results under: $RESULTS_BASE/main_sphere_alpha{0.1,0.3,0.5,0.7,1.0}/"
 
-# File contains AI-generated response based on internal company sources

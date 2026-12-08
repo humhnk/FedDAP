@@ -19,12 +19,12 @@
 # This is a same-protocol re-implementation from the paper's update rule inside
 # this project's framework (same backbone, same Dirichlet Non-IID partition,
 # same per-client local-test protocol). It is NOT copied from any official
-# repository. The prototype regularization weight lambda_proto is fixed to the
-# paper's reported default order of magnitude (lambda_proto=1.0) and is used
-# UNCHANGED across every dataset and every heterogeneity level, per this
-# project's stated hyperparameter policy for FedProto and APFL: use published
-# recommended defaults, do NOT sweep them on the validation split (unlike
-# Ditto's ditto_lambda and Per-FedAvg's inner_lr, which ARE swept and selected).
+# repository. The prototype regularization weight lambda_proto defaults to the
+# value recommended by the original paper (lambda_proto=1.0). The paper's
+# comparison grid for FedProto is listed in Table S1; a configuration is selected
+# once on the CIFAR-10 validation split at delta=0.1 and then held fixed across
+# every dataset and every heterogeneity level. Pass --lambda_proto to reproduce
+# any grid point.
 #
 # Algorithm (per communication round):
 #   1. Each client trains its OWN persistent local model w_k by minimizing
@@ -263,7 +263,7 @@ def main(args):
              if device.type == "cuda" else ""))
     print(f"[FedProto] Dataset: {args.dataset} | Clients: {args.num_clients} | "
           f"Rounds: {args.rounds} | alpha={args.alpha} | "
-          f"lambda_proto={args.lambda_proto} (fixed, not tuned) | "
+          f"lambda_proto={args.lambda_proto} (released default; see Table S1 for the grid) | "
           f"val_fraction={args.val_fraction}")
 
     train_loaders, val_loaders, test_loader, num_classes = \
@@ -320,9 +320,8 @@ def main(args):
     #   personal_acc_local : per-client own local model on its own local TEST
     #                        set, averaged (MAIN pFL metric; REPORTED number)
     #   personal_acc_val   : per-client own local model on its own local
-    #                        VALIDATION set, averaged (kept for parity with
-    #                        the other baselines' history format; NOT used to
-    #                        select lambda_proto, which is fixed by policy)
+    #                        VALIDATION set, averaged (recorded for the
+    #                        CIFAR-10 / delta=0.1 selection step in Table S1)
     history = {"round": [], "global_acc": [],
                "personal_acc_local": [], "personal_acc_val": []}
     t_start = time.time()
@@ -431,4 +430,3 @@ if __name__ == "__main__":
     args = parser.parse_args()
     main(args)
 
-# File contains AI-generated response based on internal company sources

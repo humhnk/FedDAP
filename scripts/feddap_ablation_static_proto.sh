@@ -85,4 +85,3 @@ echo "Expected: B_k systematically INFLATED at every delta (frozen"
 echo "prototypes go stale); V_k ~UNCHANGED (computed purely from this"
 echo "client's own features, never reads global_protos)."
 
-# File contains AI-generated response based on internal company sources

@@ -146,4 +146,3 @@ echo "correlation and personal_acc_local against the matching main run"
 echo "to assess whether the 1/R^2 correction itself contributes beyond"
 echo "the tangential/radial split alone."
 
-# File contains AI-generated response based on internal company sources

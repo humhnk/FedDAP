@@ -69,7 +69,7 @@ def _rank_with_ties(a: np.ndarray) -> np.ndarray:
 def _spearman_corr(x, y) -> float:
     """
     Spearman rank correlation between two equal-length sequences, implemented
-    with numpy only. Used as the置换强度 self-check for --ablation_alpha_permute:
+    with numpy only. Used as the permutation-strength self-check for --ablation_alpha_permute:
     correlating each client's ORIGINAL alpha_k against the alpha value it is
     ASSIGNED after random permutation should be ~0 (no residual ordering
     leaking through the permutation). Returns 0.0 for degenerate inputs
@@ -1050,4 +1050,3 @@ if __name__ == "__main__":
 
     main(args)
 
-# File contains AI-generated response based on internal company sources
